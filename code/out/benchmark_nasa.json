@@ -1,0 +1,337 @@
+{
+ "reference": "Harnack, Grella, Greenhalge, Duchek, NETS 2023, NASA NTRS 20230002758",
+ "chart_reading_uncertainty_kg": 1000.0,
+ "L1_oneway": {
+  "ntp|SLS Block 2": {
+   "pred": 61191.41554587202,
+   "ref": 65000.0,
+   "abs": -3808.5844541279803,
+   "rel": -0.058593606986584314,
+   "within_reading": false
+  },
+  "ntp|SLS Block 1B": {
+   "pred": 26402.877293035293,
+   "ref": 28000.0,
+   "abs": -1597.1227069647066,
+   "rel": -0.05704009667731095,
+   "within_reading": false
+  },
+  "ntp|Falcon Heavy (Exp.)": {
+   "pred": 6363.8750090212125,
+   "ref": 6500.0,
+   "abs": -136.12499097878754,
+   "rel": -0.02094230630442885,
+   "within_reading": true
+  },
+  "ntp|Vulcan Centaur": {
+   "pred": 7687.43714561695,
+   "ref": 8000.0,
+   "abs": -312.56285438304985,
+   "rel": -0.039070356797881234,
+   "within_reading": true
+  },
+  "ntp|New Glenn": {
+   "pred": 20732.58292665235,
+   "ref": 22000.0,
+   "abs": -1267.4170733476494,
+   "rel": -0.0576098669703477,
+   "within_reading": false
+  },
+  "ntp|Starship": {
+   "pred": 25946.512332680693,
+   "ref": 27000.0,
+   "abs": -1053.4876673193066,
+   "rel": -0.03901806175256691,
+   "within_reading": false
+  },
+  "chem|SLS Block 2": {
+   "pred": 36580.872016301706,
+   "ref": 37000.0,
+   "abs": -419.127983698294,
+   "rel": -0.011327783343197135,
+   "within_reading": true
+  },
+  "chem|SLS Block 1B": {
+   "pred": 33281.37511911007,
+   "ref": 33500.0,
+   "abs": -218.62488088993268,
+   "rel": -0.006526115847460677,
+   "within_reading": true
+  },
+  "chem|Falcon Heavy (Exp.)": {
+   "pred": 21796.159332234653,
+   "ref": 22000.0,
+   "abs": -203.84066776534746,
+   "rel": -0.009265484898424884,
+   "within_reading": true
+  },
+  "chem|Vulcan Centaur": {
+   "pred": 5917.214019897585,
+   "ref": 5500.0,
+   "abs": 417.2140198975849,
+   "rel": 0.07585709452683362,
+   "within_reading": true
+  },
+  "chem|New Glenn": {
+   "pred": 14594.683456872193,
+   "ref": 14500.0,
+   "abs": 94.68345687219335,
+   "rel": 0.006529893577392644,
+   "within_reading": true
+  },
+  "chem|Starship": {
+   "pred": 25184.870137177175,
+   "ref": 25000.0,
+   "abs": 184.8701371771749,
+   "rel": 0.0073948054870869966,
+   "within_reading": true
+  }
+ },
+ "L1_summary": {
+  "mean_abs_rel": 0.032431289430792994,
+  "max_abs_rel": 0.07585709452683362,
+  "n_within_reading": 8,
+  "n": 12
+ },
+ "L2_model_closure": {
+  "ntp|SLS Block 2": {
+   "dry": {
+    "pred": 25415.446261017307,
+    "ref": 22837.0,
+    "abs": 2578.446261017307,
+    "rel": 0.11290652279271826,
+    "within_reading": false
+   },
+   "payload": {
+    "pred": 58612.96928485471,
+    "ref": 65000.0,
+    "abs": -6387.030715145287,
+    "rel": -0.09826201100223518,
+    "within_reading": false
+   },
+   "payload_vs_L1": -0.04213738541616807
+  },
+  "ntp|Starship": {
+   "dry": {
+    "pred": 19662.997952105165,
+    "ref": 15544.0,
+    "abs": 4118.997952105165,
+    "rel": 0.2649895748909653,
+    "within_reading": false
+   },
+   "payload": {
+    "pred": 21827.51438057553,
+    "ref": 27000.0,
+    "abs": -5172.485619424471,
+    "rel": -0.19157354146016561,
+    "within_reading": false
+   },
+   "payload_vs_L1": -0.1587495806485374
+  },
+  "ntp|New Glenn": {
+   "dry": {
+    "pred": 18688.667276476415,
+    "ref": 13553.0,
+    "abs": 5135.667276476415,
+    "rel": 0.37893213874982773,
+    "within_reading": false
+   },
+   "payload": {
+    "pred": 15596.915650175935,
+    "ref": 22000.0,
+    "abs": -6403.084349824065,
+    "rel": -0.2910492886283666,
+    "within_reading": false
+   },
+   "payload_vs_L1": -0.24770995947033514
+  },
+  "chem|SLS Block 2": {
+   "dry": {
+    "pred": 17606.808904173944,
+    "ref": 12755.0,
+    "abs": 4851.808904173944,
+    "rel": 0.3803848611661265,
+    "within_reading": false
+   },
+   "payload": {
+    "pred": 31729.063112127762,
+    "ref": 37000.0,
+    "abs": -5270.936887872238,
+    "rel": -0.1424577537262767,
+    "within_reading": false
+   },
+   "payload_vs_L1": -0.13263240149146283
+  },
+  "chem|Starship": {
+   "dry": {
+    "pred": 14693.51519401072,
+    "ref": 11197.0,
+    "abs": 3496.5151940107207,
+    "rel": 0.3122725010280183,
+    "within_reading": false
+   },
+   "payload": {
+    "pred": 21688.354943166454,
+    "ref": 25000.0,
+    "abs": -3311.645056833546,
+    "rel": -0.13246580227334184,
+    "within_reading": false
+   },
+   "payload_vs_L1": -0.13883395764861484
+  },
+  "chem|New Glenn": {
+   "dry": {
+    "pred": 11403.480350861813,
+    "ref": 7158.0,
+    "abs": 4245.480350861813,
+    "rel": 0.5931098562254559,
+    "within_reading": false
+   },
+   "payload": {
+    "pred": 10349.20310601038,
+    "ref": 14500.0,
+    "abs": -4150.79689398962,
+    "rel": -0.28626185475790483,
+    "within_reading": false
+   },
+   "payload_vs_L1": -0.29089225288149334
+  }
+ },
+ "L3_dry_scaling": {
+  "ntp": {
+   "slope": 0.3043310875089671,
+   "intercept_kg": 7613.120534375687,
+   "r": 0.9947776880661633
+  },
+  "chem": {
+   "slope": 0.13538056552332114,
+   "intercept_kg": 2389.371058765187,
+   "r": 0.9726893256320591
+  },
+  "this_paper": {
+   "kt_plus_fr_lh2": 0.22344252045417445,
+   "kt_plus_fr_chem": 0.1432801362423327,
+   "fixed_ntp_kg": 14052.189485410137,
+   "fixed_chem_kg": 6511.404798811619
+  }
+ },
+ "RT": {
+  "ntp|SLS Block 2": {
+   "pred": 27584.882313990453,
+   "ref": 43000.0,
+   "abs": -15415.117686009547,
+   "rel": -0.35849110897696623,
+   "within_reading": false,
+   "implied_dv_scale": 0.885299752741141
+  },
+  "ntp|SLS Block 1B": {
+   "pred": 2370.460854367446,
+   "ref": 10000.0,
+   "abs": -7629.539145632554,
+   "rel": -0.7629539145632555,
+   "within_reading": false,
+   "implied_dv_scale": 0.8924706988389199
+  },
+  "ntp|New Glenn": {
+   "pred": 788.2231205617583,
+   "ref": 7000.0,
+   "abs": -6211.776879438242,
+   "rel": -0.8873966970626059,
+   "within_reading": false,
+   "implied_dv_scale": 0.891536560276005
+  },
+  "ntp|Starship": {
+   "pred": 3072.2314483102846,
+   "ref": 11000.0,
+   "abs": -7927.768551689715,
+   "rel": -0.7207062319717923,
+   "within_reading": false,
+   "implied_dv_scale": 0.8853487402493407
+  },
+  "chem|SLS Block 2": {
+   "pred": 7065.609882836079,
+   "ref": 16000.0,
+   "abs": -8934.39011716392,
+   "rel": -0.5583993823227451,
+   "within_reading": false,
+   "implied_dv_scale": 0.9183149246301687
+  },
+  "chem|SLS Block 1B": {
+   "pred": 5173.034144182041,
+   "ref": 13500.0,
+   "abs": -8326.965855817958,
+   "rel": -0.6168122856161451,
+   "within_reading": false,
+   "implied_dv_scale": 0.9180014627710447
+  },
+  "chem|Falcon Heavy (Exp.)": {
+   "pred": 4771.950510917007,
+   "ref": 10000.0,
+   "abs": -5228.049489082993,
+   "rel": -0.5228049489082993,
+   "within_reading": false,
+   "implied_dv_scale": 0.9186318965467517
+  },
+  "chem|New Glenn": {
+   "pred": -1969.036366832,
+   "ref": 2000.0,
+   "abs": -3969.036366832,
+   "rel": -1.984518183416,
+   "within_reading": false,
+   "implied_dv_scale": 0.9224396874165308
+  },
+  "chem|Starship": {
+   "pred": -725.1565275358479,
+   "ref": 6000.0,
+   "abs": -6725.156527535848,
+   "rel": -1.1208594212559746,
+   "within_reading": false,
+   "implied_dv_scale": 0.9200953127889138
+  }
+ },
+ "RT_implied_dv_scale": {
+  "median": 0.9180014627710447,
+  "range": [
+   0.885299752741141,
+   0.9224396874165308
+  ]
+ },
+ "MC_reference_tank_fraction": {
+  "k_tank_mean": 0.2816795031063546,
+  "imleo_bim_t": [
+   202.85924053580467,
+   243.97123864083892,
+   309.4840655899563
+  ],
+  "imleo_ntp_t": [
+   202.26545553206788,
+   245.73959465749354,
+   309.6250678600529
+  ],
+  "imleo_chem_t": [
+   379.02994427126606,
+   644.6142120612718,
+   1270.978605605645
+  ],
+  "P_chem_close": 0.843615,
+  "overhead_bim": [
+   2.532881867324886,
+   3.218786754341321,
+   4.390004232444947
+  ],
+  "overhead_ntp": [
+   2.83251183751843,
+   3.5966008892279575,
+   4.7432690870475005
+  ],
+  "overhead_chem": [
+   7.480882133768647,
+   13.196373597044389,
+   26.625522773324537
+  ],
+  "ratio_chem_ntp_overhead": 3.6691237097138982,
+  "ratio_chem_ntp_total": 3.0884503438863504,
+  "P_bim_saving_any": 0.766955,
+  "P_bim_saving_5": 0.662055
+ }
+}

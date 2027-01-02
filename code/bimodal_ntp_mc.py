@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 """
 bimodal_ntp_mc.py -- one-file Monte Carlo framework for a bimodal nuclear
-thermal / nuclear electric (NTP/NEP) cislunar shuttle (version 2).
+thermal / nuclear electric (NTP/NEP) cislunar shuttle (version 2.1).
+
+Version 2.1 (journal revision) changes only names and outputs; every number of version 2 is unchanged:
+  * the fleet metric 'leo_per_t' is the 10-year TRANSPORTATION MASS OVERHEAD per delivered tonne (fleet dry
+    mass + propellant + replaced engines/cores, cargo excluded); 'total_per_t' = overhead + 1 adds the
+    delivered cargo itself, i.e. total LEO mass per delivered tonne;
+  * companion scripts: architecture_envelope.py (paired fleet difference, selection envelope, chemical
+    comparator variants), lowthrust_check.py (propagated low-thrust return), benchmark_nasa_cislunar.py
+    (external benchmark against Harnack et al., NETS 2023).
 
 Version 2 changes relative to version 1:
   * Delta-v budgets are computed from trajectories (patched-conic translunar
@@ -244,6 +252,8 @@ def fleet(p, A, Cn, Bc, Q, years=10.0, t_unload=2.0):
       trips/yr = Q / m_pay_out;  cycle = outbound transfer + parking + return + turnaround;
       fleet = ceil(trips/yr * cycle / 365);  recurring LEO mass/yr = trips * propellant + engine/core replacements;
       10-yr LEO mass = fleet * (IMLEO - propellant - payload) + 10 * recurring.
+    leo_per_t = 10-yr LEO mass / 10-yr delivered cargo = transportation mass overhead (cargo excluded);
+    total_per_t = leo_per_t + 1 (total LEO mass per delivered tonne, cargo included).
     Non-closing chemical samples are NaN."""
     trips = Q * 1e3 / p["m_pay_out"]; t_tr = p.get("t_tr", 3.0); out = {}
     for nm, d, t_ret, prop, n_eng in (("bimodal", A, A["t_spiral_d"], A["m_lh2"], p["n_core"]),
@@ -257,6 +267,7 @@ def fleet(p, A, Cn, Bc, Q, years=10.0, t_unload=2.0):
         ok = np.isfinite(d["imleo"]) if nm == "chemical" else np.ones_like(trips, bool)
         out[nm] = dict(cycle_d=cyc, fleet=np.where(ok, nveh, np.nan), annual_t=np.where(ok, annual, np.nan),
                        leo_per_t=np.where(ok, total / (Q * 1e3 * years), np.nan),
+                       total_per_t=np.where(ok, total / (Q * 1e3 * years) + 1.0, np.nan),
                        engines_per_yr=trips / n_eng, closed=ok)
     return out
 
@@ -350,7 +361,7 @@ def run(N):
     for Q in (100, 250, 500, 1000, 2000):
         f = fleet(p, A, Cn, B, Q)
         fl[str(Q)] = {nm: dict(fleet=q(v["fleet"], 1.0), annual_t=q(v["annual_t"]), leo_per_t=q(v["leo_per_t"], 1.0),
-                               engines_per_yr=q(v["engines_per_yr"], 1.0), cycle_d=q(v["cycle_d"], 1.0)) for nm, v in f.items()}
+                               total_per_t=q(v["total_per_t"], 1.0), engines_per_yr=q(v["engines_per_yr"], 1.0), cycle_d=q(v["cycle_d"], 1.0)) for nm, v in f.items()}
         fl[str(Q)]["P_bim_lt_ntp_leo"] = float(np.mean(f["bimodal"]["leo_per_t"] < f["ntp_only"]["leo_per_t"]))
         fl[str(Q)]["P_bim_fleet_gt_ntp"] = float(np.mean(f["bimodal"]["fleet"] > f["ntp_only"]["fleet"]))
         fl[str(Q)]["P_ntp_lt_chem_leo"] = float(np.mean(np.where(f["chemical"]["closed"], f["ntp_only"]["leo_per_t"] < f["chemical"]["leo_per_t"], True)))
@@ -483,7 +494,7 @@ def run(N):
             lo = [fl[str(Q_)][nm][key][0] for Q_ in Qs]; md_ = [fl[str(Q_)][nm][key][1] for Q_ in Qs]; hi = [fl[str(Q_)][nm][key][2] for Q_ in Qs]
             ax.fill_between(Qs, lo, hi, color=col, alpha=0.12, lw=0); ax.plot(Qs, md_, ls, marker=mk, color=col, ms=3.5, label=lab)
     axs[0].set_xscale("log"); axs[0].set_yscale("log"); axs[0].set_xlabel("Delivery requirement [t/yr to LLO]"); axs[0].set_ylabel("Vehicles in service"); axs[0].set_title("(a)", fontsize=9)
-    axs[1].set_xscale("log"); axs[1].set_yscale("log"); axs[1].set_xlabel("Delivery requirement [t/yr to LLO]"); axs[1].set_ylabel("10-yr LEO mass per tonne delivered [t/t]"); axs[1].set_title("(b)", fontsize=9)
+    axs[1].set_xscale("log"); axs[1].set_yscale("log"); axs[1].set_xlabel("Delivery requirement [t/yr to LLO]"); axs[1].set_ylabel("Transportation mass overhead [t/t]"); axs[1].set_title("(b)", fontsize=9)
     axs[0].legend(frameon=False, fontsize=7)
     fig.tight_layout(); fig.savefig(f"{OUT}/fig7_fleet.png", bbox_inches="tight"); plt.close(fig)
     json.dump(res, open(f"{OUT}/results.json", "w"), indent=1, default=float)

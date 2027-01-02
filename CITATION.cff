@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Code and data for: Architecture Trade-Offs for Reusable Bimodal Nuclear Propulsion in Cislunar Transportation: A Probabilistic Mission Analysis"
-version: 1.0.0
-doi: 10.5281/zenodo.25874010
+version: 1.1.0
+doi: 10.5281/zenodo.25874009
 date-released: 2027-01-01
 license: MIT
 repository-code: "https://github.com/sandlerleon/bimodal-ntp-cislunar-mc"
